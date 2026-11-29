@@ -1,0 +1,27 @@
+Note: all paths are relative to the Inference executable
+
+{
+    "Channels": Number of image channels (default = 3),
+    "ConfigPath": Path to model configuration file (string),
+    "DropletDiam": Sprayer droplet diameter in microns (integer),
+    "EnginePath": TensorRT engine path (must match ConfigPath) (string),
+    "FrameHeight": Height of input frame (integer),
+    "FrameRate": Video framerate (integer),
+    "FrameWidth": Width of input frame (integer),
+    "HeightFromGND": Sprayer boom height from ground (float),
+    "Int8CalibrationPath": Int8 calibration image list path (See Int8_instructions.txt) (string),
+    "NumOfCameras": Self-explanatory (integer),
+    "NumOfEthRelays": Self-explanatory (integer),
+    "NumOfSolenoids": Self-explanatory (integer),
+    "Precision": Quantization precision (0=Int8, 1=FP16, 2=FP32) (integer),
+    "UseCamera": Are you using a physical camera? (bool),
+    "VerticalFOV": Camera vertical FOV in radians (float),
+    "VideoPath": Path to video if not using physical camera (string),
+    "WeightsPath": Path to YOLO weights file (string),
+    "NMSThesh": NMS threshold (float),
+    "NMSType": NMS Type {0: NONE, 1: NORMAL (greedy), 2: DIOU, 3: SEQ}
+    "CameraOrder": Ordering of camera IP's ([string]),
+    "CameraSolenoidAssignment": Assign solenoids to cameras: ex. [[0,[0,1,2]],[1,[3,4,5,6]]],
+    "Fallow": Are you doing fallow detection? (bool),
+    "SolenoidLocations": Solenoid locations in frame: ex. [[0,[190,318,720]],[1,[190,318,500,720]]]
+}

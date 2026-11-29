@@ -1,0 +1,18 @@
+If you're using Int8 quantization, you'll need to do the following:
+
+0. Change the "Precision" parameter in your config_*.json file to 0
+
+1. Get some image data that closely resembles what you'll be working with in the field.
+    a. TensorRT uses these images to create a quantization profile for the different possible values
+       the model outputs. In essence, it tells the software how to squeeze an FP32 weight into Int8 size.
+    b. Make sure your image files are in one format (<IMG_FORMAT>) (ex. all .jpg, .png, etc.)
+
+2. Put this data into a folder in the root directory (I'll refer to it as <IMG_DIR>)
+    a. Both default config files use "calibration_img" as the directory name.
+
+3. Run the following commands (replace the <IMG_DIR> with the path to your image directory):
+    ls <IMG_DIR>/*.<IMG_FORMAT> > int8_list.txt
+    mv int8_list.txt ./cfg/
+
+4. Put your .weights and .cfg files into the cfg/ directory (if you havent already done so),
+   and make sure to change the respective parameters in the configuration json file

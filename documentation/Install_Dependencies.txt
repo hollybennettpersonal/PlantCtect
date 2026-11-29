@@ -1,0 +1,50 @@
+To install NMEA package:
+($ denotes termial command)
+follow instructions (don't copy dollar sign):
+0. $ cd ~
+1. $ git clone https://github.com/ckgt/NemaTode.git
+2. Open NemaTode folder in vscode
+3. Replace CMakeLists.txt contents with Cmakelist_NMEALibrary.txt contents
+4. Navigate to GPSService.cpp line 88
+5. Change "GPRMC" to "GNRMC"
+6. Configure and build CMakeLists.txt file
+In VSCode terminal:
+7. $ cd build && sudo make install
+
+
+Link to NMEA reader repo : https://github.com/ckgt/NemaTode
+
+To install TISCamera:
+1. Go to https://github.com/TheImagingSource/tiscamera and clone
+2. Follow build instructions, but make sure that g++ and gcc are used (cmake -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DBUILD_ARAVIS=ON ..) and aravis is used
+
+To install serial package:
+($ denotes termial command)
+follow instructions (don't copy dollar sign):
+0. $ cd ~
+1. $ git clone https://github.com/catkin/catkin_tools.git
+2. $ cd catkin_tools
+3. $ pip3 install -r requirements.txt --upgrade  // NOTE: make sure you have pip3 installed
+4. $ sudo python3 setup.py install --record install_manifest.txt
+5. $ sudo apt-get install python3-catkin-pkg python3-empy
+6. $ sudo apt-get install ros-noetic-catkin
+7. $ cd ..                                       // NOTE: Make sure you're in the home directory
+7. $ git clone https://github.com/wjwwood/serial.git
+9. Open the serial folder in vscode
+10. Replace CMakeLists.txt contents with Cmakelist_SerialLibrary.txt contents
+11. Configure and build CMakeLists.txt
+In VSCode terminal:
+12. $ cd build && sudo make install
+
+Link to serial repo : https://github.com/wjwwood/serial
+
+
+To install json package:
+($ denotes termial command)
+follow instructions (don't copy dollar sign):
+0. $ cd ~
+1. $ git clone https://github.com/nlohmann/json.git
+2. Open the json folder in VSCode
+3. Configure and build CMakeLists.txt
+In VSCode terminal:
+4. $ cd build && sudo make install

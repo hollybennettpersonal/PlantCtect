@@ -1,0 +1,3 @@
+crop
+weed
+weed_cluster
